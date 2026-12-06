@@ -561,20 +561,8 @@ and the preflight gate have all landed.
 
 ---
 
-## Portfolio alignment — map-suite seed; share cosLat with place-time (FEATURE-MATRIX §I)
+## Portfolio alignment — applied business app over place-time (retired map-suite, 2026-12-06)
 
-heart-on-a-sleeve is the portfolio's canonical for **OSM→SVG/STL rendering + the Cesium
-selection UI + cosLat projection**. Source:
-`H:\GitHub\heart-on-a-sleeve\backend\app\services\osm_fetcher.py`,
-`svg_generator.py` (cosLat projection), `stl_generator.py`.
+`map-suite` was retired as an empty stub on 2026-12-06. `map-merch` (formerly `heart-on-a-sleeve`) stays a separate **explicit business application** (`OSM → SVG/STL print products + Cesium selection UI + cosLat projection + WooCommerce/POD fulfillment`).
 
-The sibling canonical is place-time for **H3 spatial indexing + temporal layers +
-multi-source geo ingestion** (`H:\GitHub\place-time\src\ingest\historical.ts` holds its
-own Overpass client). git-suite PLAN.md plans a `map-suite` hub — **these two repos are
-its seed.**
-
-**Caveat (real):** the two are different runtimes (this repo Python, place-time
-TypeScript), so no literal shared import today. Share now as a **documented spec**: the
-Overpass query templates (place-time-owned) and the cosLat projection math
-(this-repo-owned), so both copies stay in sync. When `map-suite` is built, one runtime
-hosts both helpers first-class.
+- **Planned package boundary with `place-time`:** `place-time` owns the foundational H3 spatial-temporal ontology, multi-source geo ingestion, and shared Overpass/projection tooling. `map-merch`'s saved shapes, bounds, and extracted OSM elements will be typed so `place-time`'s ontology can interpret and backfill them, converging on `map-merch` importing `place-time`'s data architecture and tooling as a package.
